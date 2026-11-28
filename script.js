@@ -1,10 +1,9 @@
 // =========================================================
 // CONFIGURATION (Target Midnight, Passcode & Letter)
 // =========================================================
-// Target: November 29, 2026 at 12:00:00 AM (Month 10 = November)
-// To test locally 1 min ahead, temporarily change day/hour/min below:
+// November 29, 2026 at 12:00:00 AM (Month 10 = November)
 const TARGET_MIDNIGHT = new Date(2026, 10, 29, 0, 0, 0, 0);
-//const TARGET_MIDNIGHT = new Date(Date.now() +2000);
+
 const PASSCODE = "2911"; // Bhavna's Birthday: 29th November
 
 const LETTER_CONTENT = `Happy Birthday to the most special person in my life, Bhavna! 🎀
@@ -27,21 +26,23 @@ function startMusic() {
   bgMusic
     .play()
     .then(() => {
-      musicLabel.textContent = "Pause Song";
+      if (musicLabel) musicLabel.textContent = "Pause Song";
     })
     .catch(() => {
-      musicLabel.textContent = "Play Song";
+      if (musicLabel) musicLabel.textContent = "Play Song";
     });
 }
 
-musicToggle.addEventListener("click", () => {
-  if (bgMusic.paused) {
-    startMusic();
-  } else {
-    bgMusic.pause();
-    musicLabel.textContent = "Play Song";
-  }
-});
+if (musicToggle) {
+  musicToggle.addEventListener("click", () => {
+    if (bgMusic.paused) {
+      startMusic();
+    } else {
+      bgMusic.pause();
+      if (musicLabel) musicLabel.textContent = "Play Song";
+    }
+  });
+}
 
 // =========================================================
 // TOAST & FLOATING EMOJIS
@@ -124,13 +125,13 @@ function tickCountdown() {
   updateYesLockState();
 
   if (isUnlocked()) {
-    card.classList.add("celebrate");
-    header.textContent = "🎉 IT'S 29TH NOV • HAPPY BIRTHDAY BHAVNA!! 🎉";
-    daysUnit.style.display = "none";
+    if (card) card.classList.add("celebrate");
+    if (header) header.textContent = "🎉 IT'S 29TH NOV • HAPPY BIRTHDAY BHAVNA!! 🎉";
+    if (daysUnit) daysUnit.style.display = "none";
     document.getElementById("cd-hours").textContent = "12";
     document.getElementById("cd-mins").textContent = "00";
     document.getElementById("cd-secs").textContent = "AM";
-    roastEl.textContent = "Officially 1 year older, still 100% iconic! Tap YES !! 💖";
+    if (roastEl) roastEl.textContent = "Officially 1 year older, still 100% iconic! Tap YES !! 💖";
 
     if (!celebrated) {
       celebrated = true;
@@ -139,8 +140,8 @@ function tickCountdown() {
     return;
   }
 
-  card.classList.remove("celebrate");
-  header.textContent = "🌙 TONIGHT 12:00 AM • 29TH NOV 🎂";
+  if (card) card.classList.remove("celebrate");
+  if (header) header.textContent = "🌙 TONIGHT 12:00 AM • 29TH NOV 🎂";
 
   const totalSecs = Math.max(0, Math.floor(diff / 1000));
   const days = Math.floor(totalSecs / 86400);
@@ -164,12 +165,14 @@ function pokeClock(e) {
   const card = document.getElementById("countdown-card");
   const roastEl = document.getElementById("cd-roast");
 
-  card.classList.remove("wobble");
-  void card.offsetWidth;
-  card.classList.add("wobble");
+  if (card) {
+    card.classList.remove("wobble");
+    void card.offsetWidth;
+    card.classList.add("wobble");
+  }
 
   roastIdx = (roastIdx + 1) % ROAST_LINES.length;
-  roastEl.textContent = ROAST_LINES[roastIdx];
+  if (roastEl) roastEl.textContent = ROAST_LINES[roastIdx];
 
   const x = e && e.clientX ? e.clientX : window.innerWidth / 2;
   const y = e && e.clientY ? e.clientY : 240;
@@ -191,6 +194,7 @@ let spawnInterval = null;
 function toggleMiniGame() {
   const panel = document.getElementById("mini-game-panel");
   const btn = document.getElementById("game-toggle-btn");
+  if (!panel || !btn) return;
   const isHidden = panel.classList.contains("hidden");
 
   if (isHidden) {
@@ -307,19 +311,16 @@ function showPage(pageId) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-//   if (pageId === "page-letter") {
-//     runTypewriter();
-//   }
-
-if (pageId === "page-letter") {
-  const letterVideo = document.querySelector("#page-letter video");
-  if (letterVideo) {
-    letterVideo.muted = true;
-    letterVideo.currentTime = 0;
-    letterVideo.play().catch(() => {});
+  if (pageId === "page-letter") {
+    const letterVideo = document.querySelector("#page-letter video");
+    if (letterVideo) {
+      letterVideo.muted = true;
+      letterVideo.currentTime = 0;
+      letterVideo.play().catch(() => {});
+    }
+    runTypewriter();
   }
-  runTypewriter();
-}
+
   if (pageId === "page-finale") {
     burstConfetti();
   }
@@ -329,9 +330,11 @@ function startSurprise() {
   const yesBtn = document.getElementById("yes-btn");
 
   if (!isUnlocked()) {
-    yesBtn.classList.remove("shake");
-    void yesBtn.offsetWidth;
-    yesBtn.classList.add("shake");
+    if (yesBtn) {
+      yesBtn.classList.remove("shake");
+      void yesBtn.offsetWidth;
+      yesBtn.classList.add("shake");
+    }
 
     const hrs = document.getElementById("cd-hours").textContent;
     const mins = document.getElementById("cd-mins").textContent;
@@ -469,12 +472,14 @@ document.querySelectorAll("img[data-slot]").forEach((img) => {
 const canvas = document.getElementById("confetti-canvas");
 
 function sizeCanvas() {
+  if (!canvas) return;
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 }
 window.addEventListener("resize", sizeCanvas);
 
 function burstConfetti() {
+  if (!canvas) return;
   const ctx = canvas.getContext("2d");
   sizeCanvas();
 
