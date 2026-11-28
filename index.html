@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Bhavna 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Local MP3 Audio (Place your file at audio/song.mp3) -->
+  <audio id="bg-music" src="audio/song.mp3" loop preload="auto"></audio>
+
+  <!-- Minimal Floating Music Toggle -->
+  <button type="button" id="music-toggle" class="music-pill" aria-label="Toggle music">
+    <span id="music-icon">🎵</span>
+    <span id="music-label">Play Song</span>
+  </button>
+
+  <!-- Playful Toast for Roasts & Locked Button Clicks -->
+  <div id="roast-toast" class="roast-toast" aria-live="polite"></div>
+
+  <!-- =========================================================
+       PAGE 1: COVER + 12:00 AM COUNTDOWN + ROASTS + MINI-GAME
+  ========================================================== -->
+  <section id="page-1" class="page active">
+    <div class="stage cover-stage">
+      <!-- Top-Left Hibiscus Sticker -->
+      <svg class="deco-hibiscus" viewBox="0 0 120 120" aria-hidden="true">
+        <g transform="translate(60,60)">
+          <path d="M0,-8 C-22,-52 -52,-25 -12,0 Z" fill="#ff7aa8" />
+          <path d="M0,-8 C22,-52 52,-25 12,0 Z" fill="#ff5d96" />
+          <path d="M8,0 C52,-22 52,25 8,10 Z" fill="#ff89b3" />
+          <path d="M0,8 C25,52 -25,52 0,8 Z" fill="#ff669c" />
+          <path d="M-8,0 C-52,25 -52,-22 -8,10 Z" fill="#ff75a5" />
+          <circle cx="0" cy="0" r="11" fill="#c9184a" />
+          <line x1="0" y1="0" x2="18" y2="-22" stroke="#ffd166" stroke-width="3" stroke-linecap="round" />
+          <circle cx="19" cy="-23" r="4" fill="#ffbe0b" />
+        </g>
+      </svg>
+
+      <!-- Top-Center Lipstick Kiss Sticker -->
+      <svg class="deco-kiss" viewBox="0 0 120 75" aria-hidden="true">
+        <path d="M12,38 C28,16 48,18 60,28 C72,18 92,16 108,38 C88,34 72,38 60,36 C48,38 32,34 12,38 Z" fill="#d90429" />
+        <path d="M15,41 C34,64 86,64 105,41 C84,46 36,46 15,41 Z" fill="#ef233c" />
+      </svg>
+
+      <!-- Left: Retro Digital Camera with Bhavna's Photo -->
+      <div class="cover-left">
+        <div class="camera-cluster">
+          <div class="fav-tag">Favorite person • Bhavna</div>
+          <div class="retro-camera">
+            <div class="cam-top">
+              <span class="cam-label">CYBER-SHOT • 29.11</span>
+              <span class="cam-flash"></span>
+            </div>
+            <div class="cam-face">
+              <div class="cam-screen">
+                <img src="images/camera-photo.jpg" alt="Bhavna" data-slot="images/camera-photo.jpg" />
+              </div>
+              <div class="cam-dpad">
+                <div class="dpad-ring">
+                  <span>▲</span>
+                  <span>◄ ● ►</span>
+                  <span>▼</span>
+                </div>
+                <div class="dpad-dots"><i></i><i></i></div>
+              </div>
+            </div>
+            <!-- Coquette Pink Bow -->
+            <svg class="cam-bow" viewBox="0 0 100 70" aria-hidden="true">
+              <path d="M50,35 C25,10 5,20 15,40 C22,52 40,42 50,35 Z" fill="#ff8fab" stroke="#fb6f92" stroke-width="2" />
+              <path d="M50,35 C75,10 95,20 85,40 C78,52 60,42 50,35 Z" fill="#ff8fab" stroke="#fb6f92" stroke-width="2" />
+              <path d="M46,38 L32,64 L42,60 L48,40 Z" fill="#fb6f92" />
+              <path d="M54,38 L68,64 L58,60 L52,40 Z" fill="#fb6f92" />
+              <circle cx="50" cy="35" r="7" fill="#ff4d6d" />
+            </svg>
+          </div>
+        </div>
+
+        <p class="cover-quote">
+          ✦ "You are my sun,<br />
+            my moon,<br />
+            and all of my stars." ✧
+        </p>
+      </div>
+
+      <!-- Right: Heading, 12:00 AM Countdown, Roasts, Mini-Game & Locked YES Button -->
+      <div class="cover-right">
+        <h1 class="hero-title">
+          DO YOU<br />WANT A<br />SURPRISE??
+        </h1>
+
+        <!-- Interactive 12:00 AM Countdown + Roast + Mini-Game Card -->
+        <div id="countdown-card" class="countdown-card" onclick="pokeClock(event)">
+          <div class="cd-header" id="cd-header">🌙 TONIGHT 12:00 AM • 29TH NOV 🎂</div>
+
+          <div class="cd-grid">
+            <div class="cd-unit" id="days-unit" style="display: none;">
+              <span id="cd-days">00</span>
+              <small>DAYS</small>
+            </div>
+            <div class="cd-unit">
+              <span id="cd-hours">00</span>
+              <small>HRS</small>
+            </div>
+            <div class="cd-unit">
+              <span id="cd-mins">00</span>
+              <small>MINS</small>
+            </div>
+            <div class="cd-unit">
+              <span id="cd-secs">00</span>
+              <small>SECS</small>
+            </div>
+          </div>
+
+          <p id="cd-roast" class="cd-roast">
+            Acting chill like you're not staring at the clock right now 💅
+          </p>
+
+          <div class="cd-actions" onclick="event.stopPropagation()">
+            <button type="button" class="chip-btn" onclick="pokeClock(event)">
+              Roast Me 💅
+            </button>
+            <button type="button" class="chip-btn game" id="game-toggle-btn" onclick="toggleMiniGame()">
+              Play Game 🎮
+            </button>
+          </div>
+
+          <!-- Collapsible 15-Second Time-Pass Mini-Game -->
+          <div id="mini-game-panel" class="mini-game-panel hidden" onclick="event.stopPropagation()">
+            <div class="game-topbar">
+              <span>Score: <strong id="game-score">0</strong></span>
+              <span class="game-legend">Catch 🎂🎁 • Dodge 💅⏰</span>
+              <span>Time: <strong id="game-timer">15</strong>s</span>
+            </div>
+
+            <div id="game-arena" class="game-arena">
+              <div id="game-overlay" class="game-overlay">
+                <p id="game-result">Bored waiting for 12:00 AM?<br />Prove you're still awake!</p>
+                <button type="button" class="chip-btn alt" onclick="startMiniGame()">
+                  Start 15s Challenge 🚀
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button type="button" id="yes-btn" class="pill-3d-btn locked" onclick="startSurprise()">
+            YES 🔒
+          </button>
+          <button type="button" class="pill-3d-btn alt" onclick="showPage('page-no')">NO!!</button>
+        </div>
+        <p id="yes-lock-hint" class="yes-lock-hint">Unlocks automatically at 12:00 AM tonight ⏳</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 2: PLAYFUL REJECTION ("NOOOO!!! TRY AGAIN")
+  ========================================================== -->
+  <section id="page-no" class="page">
+    <div class="stage no-stage">
+      <div class="cat-box">
+        <svg class="cat-svg" viewBox="0 0 240 240" aria-hidden="true">
+          <polygon points="48,90 35,28 92,62" fill="#c99b72" stroke="#5c3d28" stroke-width="4" />
+          <polygon points="192,90 205,28 148,62" fill="#c99b72" stroke="#5c3d28" stroke-width="4" />
+          <polygon points="54,82 46,42 84,65" fill="#f7cad0" />
+          <polygon points="186,82 194,42 156,65" fill="#f7cad0" />
+          <ellipse cx="120" cy="135" rx="82" ry="72" fill="#d8ab82" stroke="#5c3d28" stroke-width="4" />
+          <path d="M120,65 L120,86 M104,68 L108,84 M136,68 L132,84" stroke="#7f5539" stroke-width="4" stroke-linecap="round" />
+          <circle cx="88" cy="132" r="20" fill="#2b1d14" />
+          <circle cx="152" cy="132" r="20" fill="#2b1d14" />
+          <circle cx="82" cy="125" r="7" fill="#ffffff" />
+          <circle cx="146" cy="125" r="7" fill="#ffffff" />
+          <circle cx="95" cy="139" r="3.5" fill="#ffffff" />
+          <circle cx="159" cy="139" r="3.5" fill="#ffffff" />
+          <path d="M68,108 Q88,100 104,112" fill="none" stroke="#5c3d28" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M172,108 Q152,100 136,112" fill="none" stroke="#5c3d28" stroke-width="3.5" stroke-linecap="round" />
+          <polygon points="113,152 127,152 120,160" fill="#ff8fa3" />
+          <path d="M108,168 Q120,160 132,168" fill="none" stroke="#5c3d28" stroke-width="3" stroke-linecap="round" />
+          <!-- Two Pink Bows -->
+          <g transform="translate(55,62) rotate(-25)">
+            <path d="M0,0 C-22,-16 -26,14 0,4 C26,14 22,-16 0,0 Z" fill="#ff758f" stroke="#c9184a" stroke-width="2" />
+            <circle cx="0" cy="2" r="5" fill="#ffccd5" />
+          </g>
+          <g transform="translate(185,62) rotate(25)">
+            <path d="M0,0 C-22,-16 -26,14 0,4 C26,14 22,-16 0,0 Z" fill="#ff758f" stroke="#c9184a" stroke-width="2" />
+            <circle cx="0" cy="2" r="5" fill="#ffccd5" />
+          </g>
+        </svg>
+        <div class="cat-stars">✦ ✧ ★ ✦</div>
+      </div>
+
+      <div class="no-copy">
+        <h2 class="no-heading">NOOOO!!!<br />TRY AGAIN</h2>
+        <div class="back-wrap">
+          <span class="heart-icon">💗</span>
+          <button type="button" class="pill-3d-btn" onclick="showPage('page-1')"><<BACKK</button>
+          <span class="heart-icon">💗</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 3: SECRET PASSCODE LOCK (2911)
+  ========================================================== -->
+  <section id="page-passcode" class="page">
+    <div class="stage passcode-stage">
+      <!-- Left: Scalloped Lace Heart Frame + Teddy Bears -->
+      <div class="lace-heart-wrap">
+        <div class="lace-heart-outer">
+          <div class="lace-heart-inner">
+            <img src="images/passcode-photo.jpg" alt="Bhavna" data-slot="images/passcode-photo.jpg" />
+          </div>
+        </div>
+        <div class="teddy-pair" aria-hidden="true">🧸🧸</div>
+      </div>
+
+      <!-- Right: Pink Scalloped Keypad Card -->
+      <div class="keypad-box" id="keypad-box">
+        <div class="keypad-title">ENTER PASSWORD 🔒</div>
+        <div class="code-dots" id="code-dots">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <p class="code-hint" id="code-hint">Hint: Your Birthdate+Month </p>
+
+        <div class="num-grid">
+          <button type="button" onclick="tapDigit('1')">1</button>
+          <button type="button" onclick="tapDigit('2')">2</button>
+          <button type="button" onclick="tapDigit('3')">3</button>
+          <button type="button" onclick="tapDigit('4')">4</button>
+          <button type="button" onclick="tapDigit('5')">5</button>
+          <button type="button" onclick="tapDigit('6')">6</button>
+          <button type="button" onclick="tapDigit('7')">7</button>
+          <button type="button" onclick="tapDigit('8')">8</button>
+          <button type="button" onclick="tapDigit('9')">9</button>
+          <button type="button" onclick="resetCode()" title="Clear">*</button>
+          <button type="button" onclick="tapDigit('0')">0</button>
+          <button type="button" onclick="deleteDigit()" title="Delete">#</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 4: BIRTHDAY SCRAPBOOK COLLAGE
+  ========================================================== -->
+  <section id="page-scrapbook" class="page scrollable">
+    <div class="stage scrapbook-stage">
+      <!-- Column 1 -->
+      <div class="sb-col">
+        <div class="polaroid rot-l">
+          <span class="tape"></span>
+          <img src="images/photo1.jpg" alt="Memory 1" data-slot="images/photo1.jpg" />
+          <span class="cap">29 Nov ✨</span>
+        </div>
+
+        <div class="quote-sticker">
+          "All mine!"<br />"All yours!" ♡
+        </div>
+
+        <p class="cover-quote compact">
+          "You are my sun,<br />my moon,<br />and all of my stars."
+        </p>
+
+        <button type="button" class="hand-next-btn" onclick="showPage('page-envelope')">
+          Next >>
+        </button>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="sb-col">
+        <div class="polaroid rot-r">
+          <span class="tape pink"></span>
+          <img src="images/photo2.jpg" alt="Memory 2" data-slot="images/photo2.jpg" />
+          <span class="cap">Best Smile 🌸</span>
+        </div>
+
+        <div class="polaroid rot-l-sm">
+          <span class="tape"></span>
+          <img src="images/photo3.jpg" alt="Memory 3" data-slot="images/photo3.jpg" />
+          <span class="cap">Favorite Day 🍓</span>
+        </div>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="sb-col">
+        <div class="sticky-lined">
+          Making memories with you is my favorite thing to do 💕
+        </div>
+
+        <div class="magazine-title">
+          <div class="mag-row">
+            <span class="tile t1">H</span>
+            <span class="tile t2">A</span>
+            <span class="tile t3">P</span>
+            <span class="tile t4">P</span>
+            <span class="tile t5">Y</span>
+          </div>
+          <div class="mag-row">
+            <span class="tile t2">B</span>
+            <span class="tile t4">I</span>
+            <span class="tile t1">R</span>
+            <span class="tile t5">T</span>
+            <span class="tile t3">H</span>
+            <span class="tile t2">D</span>
+            <span class="tile t1">A</span>
+            <span class="tile t4">Y</span>
+          </div>
+          <div class="name-pill">BHAVNA • 29TH NOV 🎂</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 5: WAX-SEALED ENVELOPE ("LETTER FOR YOU")
+  ========================================================== -->
+  <section id="page-envelope" class="page">
+    <div class="stage envelope-stage">
+      <div class="bunting">🎀 🌸 💖 ✨ 🎂 🌸 🎀</div>
+
+      <div class="envelope-main">
+        <!-- Party Kitten with Flowers -->
+        <div class="kitten-bouquet" aria-hidden="true">
+          <div class="hat">🎉</div>
+          <div class="kitty">🐱</div>
+          <div class="flowers">💐</div>
+        </div>
+
+        <!-- Interactive Envelope -->
+        <div class="envelope" id="envelope" onclick="openLetterEnvelope()">
+          <div class="env-card">For Bhavna 💌</div>
+          <div class="env-flap"></div>
+          <div class="heart-seal" title="Tap to open">❤️</div>
+          <span class="tap-arrow">click ⤴</span>
+        </div>
+
+        <!-- Heading -->
+        <div class="env-heading">
+          <span>🌸</span>
+          <h2>LETTER<br />FOR YOU</h2>
+          <span>🌸</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 6: TYPEWRITER LETTER
+  ========================================================== -->
+  <section id="page-letter" class="page scrollable">
+    <div class="stage letter-stage">
+      <div class="letter-left">
+        <div class="polaroid rot-l">
+          <!--<img src="images/photo4.mp4" alt="Memory 4" data-slot="images/photo4.jpg" />-->
+          <video src="images/photo4.mp4" autoplay loop muted playsinline></video>
+          <span class="cap">Always Shining ✨</span>
+        </div>
+        <div class="polaroid overlap rot-r">
+          <img src="images/photo5.jpg" alt="Memory 5" data-slot="images/photo5.jpg" />
+          <span class="cap">20.11.2026 🤷</span>
+        </div>
+        <div class="letter-stickers">🍰 🌹 💫</div>
+      </div>
+
+      <div class="lined-paper" onclick="skipTypewriter()">
+        <p id="letter-output" class="letter-text"></p>
+        <button type="button" id="letter-next" class="hand-next-btn hidden" onclick="showPage('page-finale')">
+          Next >>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 7: FINALE COLLAGE ("MY PRETTY GIRL")
+  ========================================================== -->
+  <section id="page-finale" class="page scrollable">
+    <div class="finale-wrap">
+      <header class="finale-top">
+        <span class="deco">🌺</span>
+        <h2>MY PRETTY<br />GIRL</h2>
+        <span class="deco">🫶</span>
+      </header>
+
+      <div class="finale-collage">
+        <div class="f-card">
+          <div class="polaroid rot-l-sm">
+            <img src="images/photo6.jpg" alt="Bhavna 6" data-slot="images/photo6.jpg" />
+          </div>
+          <p class="f-script">Happy<br />Birthday</p>
+        </div>
+
+        <div class="f-card">
+          <div class="polaroid">
+            <img src="images/photo7.jpg" alt="Bhavna 7" data-slot="images/photo7.jpg" />
+          </div>
+          <div class="f-doodle">🤍✨</div>
+        </div>
+
+        <div class="f-card">
+          <div class="polaroid rot-r">
+            <img src="images/photo8.jpg" alt="Bhavna 8" data-slot="images/photo8.jpg" />
+          </div>
+          <div class="f-note">As always<br />The Iconic</div>
+        </div>
+
+        <div class="f-card">
+          <div class="f-banner">H A P P Y   B I R T H D A Y</div>
+          <div class="polaroid rot-l-sm">
+            <img src="images/photo9.jpg" alt="Bhavna 9" data-slot="images/photo9.jpg" />
+          </div>
+          <p class="f-script">Heaven FRRR! 🦢</p>
+        </div>
+
+        <div class="f-card">
+          <div class="polaroid rot-r">
+            <img src="images/photo10.png" alt="Bhavna 10" data-slot="images/photo10.jpg" />
+          </div>
+          <p class="f-script">Angel tbhv 🎀</p>
+        </div>
+
+        <div class="f-card">
+          <div class="polaroid rot-l-sm">
+            <img src="images/photo11.jpg" alt="Bhavna 11" data-slot="images/photo11.jpg" />
+          </div>
+          <p class="f-script">Pure Magic ✨</p>
+        </div>
+
+        <div class="f-card">
+          <div class="polaroid rot-r">
+            <img src="images/photo12.jpg" alt="Bhavna 12" data-slot="images/photo12.jpg" />
+          </div>
+          <p class="f-script">Stay Smiling 🌸</p>
+        </div>
+      </div>
+
+      <div class="finale-footer">
+        <button type="button" class="pill-3d-btn" onclick="burstConfetti()">Celebrate Bhavna 🎉</button>
+        <button type="button" class="hand-next-btn" onclick="showPage('page-1')">↺ Replay</button>
+      </div>
+    </div>
+  </section>
+
+  <canvas id="confetti-canvas"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
