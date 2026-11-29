@@ -2,8 +2,8 @@
 // CONFIGURATION (Target Midnight, Passcode & Letter)
 // =========================================================
 // November 29, 2026 at 12:00:00 AM (Month 10 = November)
-const TARGET_MIDNIGHT = new Date(2026, 10, 29, 0, 0, 0, 0);
-
+//const TARGET_MIDNIGHT = new Date(2026, 10, 29, 0, 0, 0, 0);
+const TARGET_MIDNIGHT = new Date(Date.now() + 10);
 const PASSCODE = "2911"; // Bhavna's Birthday: 29th November
 
 const LETTER_CONTENT = `Happy Birthday to the most special person in my life, Bhavna! 🎀
